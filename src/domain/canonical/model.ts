@@ -13,6 +13,8 @@ export type CanonicalProduct =
   | "CHAIR"
   | "CHAIR_MAT"
   | "FAUCET"
+  | "SOFA"
+  | "THROW_PILLOW"
   | "UNKNOWN";
 
 const RUG_PAD_WORDS = ["rug pad", "carpet pad", "rug grip", "carpet grip"];
@@ -39,6 +41,8 @@ const MATTRESS_WORDS = ["mattress"];
 const CHAIR_MAT_WORDS = ["chair mat", "chairmat"];
 const CHAIR_WORDS = ["chair"];
 const FAUCET_WORDS = ["faucet"];
+const THROW_PILLOW_WORDS = ["throw pillow", "toss pillow", "accent pillow"];
+const SOFA_WORDS = ["sofa", "couch", "loveseat"];
 
 const CALIFORNIA_KING = /\b(california king|cal king)\b/;
 const TWIN_XL = /\btwin( xl| extra long)\b/;
@@ -81,6 +85,7 @@ export function productTypeFromText(text: string): CanonicalProduct {
     mattressType(text) ??
     chairType(text) ??
     faucetType(text) ??
+    sofaType(text) ??
     "UNKNOWN"
   );
 }
@@ -167,4 +172,11 @@ function chairType(text: string): CanonicalProduct | null {
 
 function faucetType(text: string): CanonicalProduct | null {
   return hasAny(text, FAUCET_WORDS) ? "FAUCET" : null;
+}
+
+function sofaType(text: string): CanonicalProduct | null {
+  if (hasAny(text, THROW_PILLOW_WORDS)) {
+    return "THROW_PILLOW";
+  }
+  return hasAny(text, SOFA_WORDS) ? "SOFA" : null;
 }

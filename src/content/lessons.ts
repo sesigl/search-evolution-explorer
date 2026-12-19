@@ -394,6 +394,7 @@ const LESSONS: readonly Lesson[] = [
         text: "Give every listing one canonical product family from its listing text, and read the same family from the query with a confidence. The policy filters only when the query is confident: high confidence removes known accessories and wrong sizes, medium confidence only boosts, and listings the mapping cannot read are never removed.",
         tries: [
           { label: "'area rug' with policy", query: "area rug", levers: ALL_ON },
+          { label: "'blue sofa' with policy", query: "blue sofa", levers: ALL_ON },
           { label: "'kohler faucet' with policy", query: "kohler faucet", levers: ALL_ON },
         ],
       },

@@ -7,6 +7,12 @@ describe("query annotation", () => {
     expect(annotateQuery("area rug").productType).toBe("RUG");
     expect(annotateQuery("area rug").confidence).toBeGreaterThanOrEqual(0.9);
     expect(annotateQuery("table lamp").productType).toBe("LAMP");
+    expect(annotateQuery("sofa").productType).toBe("SOFA");
+    expect(annotateQuery("sofa").confidence).toBeGreaterThanOrEqual(0.9);
+    expect(annotateQuery("blue sofa").productType).toBe("SOFA");
+    expect(annotateQuery("blue sofa").confidence).toBeGreaterThanOrEqual(0.9);
+    expect(annotateQuery("throw pillow").productType).toBe("THROW_PILLOW");
+    expect(annotateQuery("throw pillow").confidence).toBeGreaterThanOrEqual(0.9);
   });
   it("parses accessory queries into the accessory family", () => {
     expect(annotateQuery("rug pad").productType).toBe("RUG_PAD");
@@ -14,6 +20,12 @@ describe("query annotation", () => {
     expect(annotateQuery("curtain rod").productType).toBe("CURTAIN_HARDWARE");
     expect(annotateQuery("chair mat").productType).toBe("CHAIR_MAT");
     expect(annotateQuery("mattress topper").productType).toBe("MATTRESS_TOPPER");
+    expect(annotateQuery("accent pillow").productType).toBe("THROW_PILLOW");
+  });
+  it("parses a sofa query the table has not checked at parser confidence", () => {
+    const parsed = annotateQuery("velvet couch");
+    expect(parsed.productType).toBe("SOFA");
+    expect(parsed.confidence).toBeLessThan(0.9);
   });
   it("reads a size as the model", () => {
     const parsed = annotateQuery("queen mattress");

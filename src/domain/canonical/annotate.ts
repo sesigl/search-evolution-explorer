@@ -27,6 +27,39 @@ const NONE: QueryAnnotation = {
  */
 const BEHAVIOR: ReadonlyMap<string, QueryAnnotation> = new Map([
   [
+    "sofa",
+    {
+      productType: "SOFA",
+      brand: null,
+      model: null,
+      compatibleWith: null,
+      confidence: 0.95,
+      source: "behavior",
+    },
+  ],
+  [
+    "blue sofa",
+    {
+      productType: "SOFA",
+      brand: null,
+      model: null,
+      compatibleWith: null,
+      confidence: 0.95,
+      source: "behavior",
+    },
+  ],
+  [
+    "throw pillow",
+    {
+      productType: "THROW_PILLOW",
+      brand: null,
+      model: null,
+      compatibleWith: null,
+      confidence: 0.95,
+      source: "behavior",
+    },
+  ],
+  [
     "area rug",
     {
       productType: "RUG",

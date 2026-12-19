@@ -37,6 +37,28 @@ describe("canonical ad mapping", () => {
     expect(canonicalProductType(item({ title: "Tufted accent chair" }))).toBe("CHAIR");
     expect(canonicalProductType(item({ title: "Wood floor chair mat" }))).toBe("CHAIR_MAT");
   });
+  it("separates a sofa from a throw pillow", () => {
+    expect(canonicalProductType(item({ title: "Velvet sofa" }))).toBe("SOFA");
+    expect(canonicalProductType(item({ title: "Linen couch" }))).toBe("SOFA");
+    expect(canonicalProductType(item({ title: "Tufted loveseat" }))).toBe("SOFA");
+    expect(canonicalProductType(item({ title: "Blue throw pillow for any sofa" }))).toBe(
+      "THROW_PILLOW",
+    );
+    expect(canonicalProductType(item({ title: "Striped toss pillow" }))).toBe("THROW_PILLOW");
+    expect(canonicalProductType(item({ title: "Wool accent pillow" }))).toBe("THROW_PILLOW");
+  });
+  it("gives a sofa that mentions throw pillows the pillow family", () => {
+    expect(
+      canonicalProductType(
+        item({ title: "Linen sofa", description: "accented by a pair of throw pillows" }),
+      ),
+    ).toBe("THROW_PILLOW");
+  });
+  it("checks the older families before the sofa family", () => {
+    expect(
+      canonicalProductType(item({ title: "Sofa seating group", description: "2 rocking chairs" })),
+    ).toBe("CHAIR");
+  });
   it("maps a faucet and an unclear listing", () => {
     expect(canonicalProductType(item({ title: "Kohler kitchen faucet" }))).toBe("FAUCET");
     expect(canonicalProductType(item({ title: "4K monitor", description: "display" }))).toBe(
