@@ -41,6 +41,20 @@ describe("Vercel hosting boundary", () => {
     expect(routes.at(-1)).toEqual({ src: "^/.*$", dest: "/404.html", status: 404 });
   });
 
+  it("tells search engines not to list any file, before the file is served", () => {
+    const routes = staticHostingRoutes([
+      { handle: "filesystem" },
+      { src: "^/.*$", dest: "_render" },
+    ]);
+    const rule = routes.findIndex((route) => route.headers?.["x-robots-tag"] !== undefined);
+    expect(routes[rule]).toEqual({
+      src: "^/(.*)$",
+      headers: { "x-robots-tag": "noindex, nofollow" },
+      continue: true,
+    });
+    expect(rule).toBeLessThan(routes.findIndex((route) => route.handle === "filesystem"));
+  });
+
   it("fails the build if a page is accidentally made server-rendered", () => {
     expect(() => staticHostingRoutes([{ src: "^/search/?$", dest: "_render" }])).toThrow(
       "Unexpected server route",
@@ -70,6 +84,7 @@ describe("Vercel hosting boundary", () => {
       routes.find(
         (route) =>
           route.src !== undefined &&
+          route.continue !== true &&
           new RegExp(route.src).test(path) &&
           (route.methods === undefined || route.methods.includes(method)),
       );

@@ -23,6 +23,11 @@ const requiredFiles = [
 for (const path of requiredFiles) {
   assert(existsSync(join(root, path)), `Missing static output: ${path}`);
 }
+const pages = readdirSync(root, { recursive: true, encoding: "utf8" });
+for (const page of pages.filter((path) => path.endsWith(".html"))) {
+  const closed = readFileSync(join(root, page), "utf8").includes('name="robots" content="noindex');
+  assert(closed, `Search engines could list ${page}: use BaseLayout or add the robots meta tag`);
+}
 const chapters = readdirSync(join(root, "level"));
 assert(chapters.length > 0, "Missing static chapter pages");
 for (const chapter of chapters) {
