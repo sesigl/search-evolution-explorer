@@ -42,12 +42,12 @@
     "data:all": "run-s data:wands data:embeddings data:clicks data:train data:cross-encoder data:two-tower"
   },
   "dependencies": {
-    "@astrojs/node": "11.1.5",
+    "@astrojs/node": "11.2.2",
     "@astrojs/solid-js": "^7.0.2",
     "@astrojs/vercel": "11.0.13",
     "@huggingface/transformers": "4.2.0",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "7.3.2",
+    "astro": "7.5.3",
     "botid": "1.5.12",
     "solid-js": "^1.9.15",
     "stemmer": "2.0.1",
