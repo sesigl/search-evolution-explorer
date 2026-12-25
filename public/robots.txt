@@ -1,7 +1,17 @@
-# Avoid duplicate query URLs and API requests from cooperative crawlers.
-# Pages are static; live API bot protection is enforced separately.
-User-agent: *
+# This is a private hobby project. It must not appear in search results, archives or training data.
+#
+# Search engines may open the static pages only to read "noindex" there. A page that they cannot
+# open can stay in their index. The API stays closed; live bot protection is enforced separately.
+User-agent: Googlebot
+User-agent: bingbot
+User-agent: YandexBot
+User-agent: SeznamBot
+User-agent: Yeti
+User-agent: YepBot
+User-agent: DuckDuckBot
+Allow: /
 Disallow: /api/
-Disallow: /search?
-Disallow: /compare?
-Disallow: /level/*?
+
+# All other bots: please stay away.
+User-agent: *
+Disallow: /

@@ -64,8 +64,8 @@ post-build step; use `npm run build` or the repository's deployment workflow.
 
 1. Vercel Bot Protection in **Challenge** mode rejects suspicious non-browser traffic at the edge.
    Verified crawlers are still allowed to read static pages. This setting is external to Git.
-2. Only POST can reach a live API at the CDN. `robots.txt` also asks cooperative crawlers to
-   avoid API paths and query-parameter search pages; it is not a security control.
+2. Only POST can reach a live API at the CDN. `robots.txt` also asks bots to stay away
+   (see below); it is not a security control.
 3. BotID Basic validates every hosted POST, including cache hits. The check runs before dynamic
    imports of the search application. Failed verification returns 403; an unavailable verifier
    returns 503. Neither condition starts search. There is no production bypass or paid Deep
@@ -87,6 +87,16 @@ tests cover the allow/deny behavior but cannot validate Vercel's hosted identity
 The real-client integration test also loads the installed BotID SDK with a fixture challenge
 and checks that it sends protected requests only after the challenge path resolves. This tests
 the transport contract, not real human/bot classification.
+
+## Not in search engines
+
+This is a hobby project, and the owner does not want it in search results (2026-12-25).
+
+- Every page has `noindex, nofollow`. The build fails when a page does not have it.
+- `tools/hosting-policy.ts` adds `X-Robots-Tag: noindex, nofollow` to every answer.
+- `robots.txt` asks all bots to stay away. Search engines may open static pages, including search
+  links with a query, because they must read `noindex` there to drop a page. The API is closed to them.
+- Do not add a sitemap.
 
 ## Investigation evidence
 

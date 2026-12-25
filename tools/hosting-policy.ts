@@ -24,6 +24,12 @@ const BOTID_ROUTES: readonly HostingRoute[] = [
     headers: { "X-Frame-Options": "SAMEORIGIN" },
   },
 ];
+// A hobby project stays out of search results: pages, data files and errors alike.
+const NO_INDEX_ROUTE: HostingRoute = {
+  src: "^/(.*)$",
+  headers: { "x-robots-tag": "noindex, nofollow" },
+  continue: true,
+};
 const INTERNAL_ROUTES = new Set([
   "^/_server-islands/([^/]+?)/?$",
   "^/_image/?$",
@@ -47,6 +53,7 @@ export function staticHostingRoutes(routes: readonly HostingRoute[]): HostingRou
     ...known,
     "^/_render(?:/.*)?$",
     ...BOTID_ROUTES.map((route) => route.src),
+    NO_INDEX_ROUTE.src,
   ]);
   for (const route of routes) {
     if (route.dest === "_render" && !known.has(route.src ?? "")) {
@@ -57,6 +64,7 @@ export function staticHostingRoutes(routes: readonly HostingRoute[]): HostingRou
     // A generated function can otherwise also be reached at its own name via the filesystem.
     { src: "^/_render(?:/.*)?$", dest: "/404.html", status: 404 },
     ...BOTID_ROUTES,
+    NO_INDEX_ROUTE,
     ...routes.filter((route) => route.dest !== "_render" && !replaced.has(route.src ?? "")),
     ...LIVE_APIS.flatMap((name) => [
       { src: apiPattern(name), dest: "_render", methods: ["POST"] },
